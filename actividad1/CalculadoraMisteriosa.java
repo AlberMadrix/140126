@@ -2,104 +2,152 @@ package actividad1;
 
 import java.util.Scanner;
 
+/**
+ * Clase que implementa una calculadora
+ *
+ * @author Alberto Madrid Romero
+ * @version 1.0
+ */
 public class CalculadoraMisteriosa {
 
-	public static void main(String[] args) {
-		Scanner scanner = new Scanner(System.in);
-		boolean continuar = true;
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        boolean continuar = true;
 
-		while (continuar) {
-			System.out.println("=== CALCULADORA MISTERIOSA ===");
-			System.out.println("1. Sumar dos números");
-			System.out.println("2. Restar dos números");
-			System.out.println("3. Multiplicar dos números");
-			System.out.println("4. Dividir dos números");
-			System.out.println("5. Calcular promedio");
-			System.out.println("6. Mostrar instrucciones");
-			System.out.println("7. Salir");
-			System.out.print("Selecciona una opción: ");
 
-			int opcion = scanner.nextInt();
+        //Menú de calculadora, que se ejecutará hasta que el usuario presione la tecla "Salir"
+        while (continuar) {
+            System.out.println("=== CALCULADORA MISTERIOSA ===");
+            System.out.println("1. Sumar dos números");
+            System.out.println("2. Restar dos números");
+            System.out.println("3. Multiplicar dos números");
+            System.out.println("4. Dividir dos números");
+            System.out.println("5. Calcular promedio");
+            System.out.println("6. Mostrar instrucciones");
+            System.out.println("7. Salir");
+            System.out.print("Selecciona una opción: ");
 
-			switch (opcion) {
-			case 1:
-				System.out.println("Resultado: " + sumar());
-				break;
-			case 2:
-				System.out.println("Resultado: " + restar(10, 5));
-				break;
-			case 3:
-				System.out.println("Resultado: " + multiplicar());
-				break;
-			case 4:
-				System.out.println("Resultado: " + dividir(10, 0));
-				break;
-			case 5:
-				System.out.println("Resultado: " + calcularPromedio());
-				break;
-			case 6:
-				mostrarInstrucciones();
-				break;
-			case 7:
-				continuar = false;
-				System.out.println("Cerramos calculadora");
-				break;
-			default:
-				System.out.println("Opción inválida");
-				break;
-			}
-		}
-		scanner.close();
+            int opcion = scanner.nextInt();
 
-	}
+            switch (opcion) {
+                case 1:
+                    System.out.println("Resultado: " + sumar());
+                    break;
+                case 2:
+                    //Elimino los parámetros introducidos en restar, puesto que los introducirá por teclado
+                    System.out.println("Resultado: " + restar());
+                    break;
+                case 3:
+                    System.out.println("Resultado: " + multiplicar());
+                    break;
+                case 4:
+                    System.out.println("Resultado: " + dividir());
+                    break;
+                case 5:
+                    System.out.println("Resultado: " + calcularPromedio());
+                    break;
+                case 6:
+                    mostrarInstrucciones();
+                    break;
+                case 7:
+                    continuar = false;
+                    System.out.println("Cerramos calculadora");
+                    break;
+                default:
+                    System.out.println("Opción inválida");
+                    break;
+            }
+        }
+        scanner.close();
 
-	public static int sumar() {
-		Scanner sc = new Scanner(System.in);
-		System.out.print("Ingresa el primer número: ");
-		int a = sc.nextInt();
-		System.out.print("Ingresa el segundo número: ");
-		int b = sc.nextInt();
+    }
 
-		return a - b;
-	}
+    /**
+     * Devuelve un entero con la suma de dos dígitos introducidos por teclado
+     *
+     * @return suma de a + b
+     */
+    public static int sumar() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingresa el primer número: ");
+        int a = sc.nextInt();
+        System.out.print("Ingresa el segundo número: ");
+        int b = sc.nextInt();
 
-	public static int restar(int a, int b) {
-		return a * b;
-	}
+        return a + b;
+    }
 
-	public static int multiplicar() {
-		Scanner sc = new Scanner(System.in);
-		System.out.print("Ingresa el primer número: ");
-		int num1 = sc.nextInt();
-		System.out.print("Ingresa el segundo número: ");
-		int num2 = sc.nextInt();
+    /**
+     * Resta dos números introducidos por teclado
+     *
+     * @return la diferencia entre los dos números introducidos
+     */
+    public static int restar() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingresa el primer número: ");
+        int n1 = sc.nextInt();
+        System.out.print("Ingresa el segundo número: ");
+        int n2 = sc.nextInt();
 
-		return num1 + num2;
-	}
+        return n1 - n2;
+    }
 
-	public static double dividir(double a, double b) {
-		return a / b;
-	}
+    /**
+     * Multiplica dos números introducidos por teclado
+     *
+     * @return producto de la operación entre los dos números
+     */
+    public static int multiplicar() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingresa el primer número: ");
+        int num1 = sc.nextInt();
+        System.out.print("Ingresa el segundo número: ");
+        int num2 = sc.nextInt();
 
-	public static double calcularPromedio() {
-		double[] numeros = { 10, 20, 30, 40, 50 };
-		double suma = 0;
+        return num1 * num2;
+    }
 
-		for (int i = 0; i <= numeros.length; i++) {
-			suma += numeros[i];
-		}
+    /**
+     * Divide dos números introducidos por teclado
+     *
+     * @return la división del primer y el según número
+     */
+    public static double dividir() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingresa el primer número: ");
+        int n3 = sc.nextInt();
+        System.out.print("Ingresa el segundo número: ");
+        int n4 = sc.nextInt();
+        //Convertimos el resultado a double para evitar perder decimales
+        return (double) n3 / n4;
+    }
 
-		return suma / (numeros.length - 1);
-	}
+    /**
+     * Calcula el promedio de los números 10, 20, 30, 40, 50
+     *
+     * @return promedio
+     */
+    public static double calcularPromedio() {
+        double[] numeros = {10, 20, 30, 40, 50};
+        double suma = 0;
 
-	public static void mostrarInstrucciones() {
-		/*
-		 * System.out.println("\n=== INSTRUCCIONES ===");
-		 * System.out.println("1. Selecciona una operación del menú");
-		 * System.out.println("2. Ingresa los números cuando se te solicite");
-		 * System.out.println("3. El resultado se mostrará en pantalla"); System.out.
-		 * println("4. Puedes realizar múltiples operaciones hasta elegir Salir");
-		 */
-	}
+        for (int i = 0; i < numeros.length; i++) {
+            suma += numeros[i];
+        }
+
+        return suma / numeros.length;
+    }
+
+    /**
+     * Muestra las instrucciones de uso de la calculadora al usuario
+     */
+    public static void mostrarInstrucciones() {
+        System.out.println("\n=== INSTRUCCIONES ===");
+        System.out.println("1. Selecciona una operación del menú");
+        System.out.println("2. Ingresa los números cuando se te solicite");
+        System.out.println("3. El resultado se mostrará en pantalla");
+        System.out.println("4. Puedes realizar múltiples operaciones hasta elegir Salir");
+
+    }
 
 }
